@@ -592,15 +592,13 @@ bloc.innerHTML = "";
 const moisSelectionne =
 document.getElementById("mois").value;
 
-let debut =
-new Date(moisSelectionne + "-01");
 
-let fin =
-new Date(
-debut.getFullYear(),
-debut.getMonth() + 1,
-0
-);
+const [annee, mois] = moisSelectionne.split("-").map(Number);
+
+let debut = new Date(annee, mois - 1, 1, 12);
+
+let fin = new Date(annee, mois, 0, 12);
+
 
 while(debut <= fin){
 
