@@ -1137,6 +1137,26 @@ Array.from(
 
   }
 
+  // ==========================================
+  // FERMETURE AUTOMATIQUE LE JOUR DE L'ATELIER
+  // ==========================================
+
+  const maintenant = new Date();
+
+  const aujourdHuiISO =
+    maintenant.getFullYear() + "-" +
+    String(maintenant.getMonth() + 1).padStart(2, "0") + "-" +
+    String(maintenant.getDate()).padStart(2, "0");
+
+  if (dates.some(date => date <= aujourdHuiISO)) {
+
+    document.getElementById("message").innerHTML =
+      "❌ Les inscriptions sont fermées pour les ateliers ayant lieu aujourd'hui ou avant.";
+
+    reactiverBouton();
+    return;
+  }
+
 
   // ==========================================
   // VÉRIFICATION DU FORMULAIRE
