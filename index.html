@@ -833,8 +833,14 @@ function gererBlocageAssistante(){
     "#dates input[type='checkbox']"
   );
 
-  // Réactive tout
-  cases.forEach(c => {
+// Réactive uniquement les séances non fermées
+cases.forEach(c => {
+
+    if(c.dataset.fermee === "oui"){
+      c.disabled = true;
+      c.closest(".date-item").classList.add("bloquee");
+      return;
+    }
 
     if(c.dataset.complet !== "oui"){
       c.disabled = false;
@@ -842,7 +848,7 @@ function gererBlocageAssistante(){
 
     c.closest(".date-item").classList.remove("bloquee");
 
-  });
+});
   // Blocage des mardis pour les parents
 if(type === "parent"){
 
