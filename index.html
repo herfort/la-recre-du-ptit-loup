@@ -564,7 +564,21 @@ if (optionMoisSuivant) {
 }
 
 let datesAnnulees = [];
+let datesFermees = [];
 
+async function chargerDatesFermees(){
+
+  const { data, error } = await client
+    .from("dates_fermees")
+    .select("date");
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  datesFermees = (data || []).map(x => x.date);
+}
 async function chargerDatesAnnulees(){
 
   const { data, error } =
