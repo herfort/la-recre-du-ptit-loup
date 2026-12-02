@@ -655,18 +655,22 @@ month:"long"
 );
 
 bloc.innerHTML += `
-<label class="date-item">
+const fermee = datesFermees.includes(iso);
+
+bloc.innerHTML += `
+<label class="date-item ${fermee ? "bloquee" : ""}">
 <div>
 <input
 type="checkbox"
-value="${iso}">
+value="${iso}"
+${fermee ? 'disabled data-fermee="oui"' : ''}>
 <span class="date-texte">${texte}</span>
 </div>
 
 <span
 class="place"
 id="places-${iso}">
-...
+${fermee ? "❌ Séance complète" : "..."}
 </span>
 </label>
 `;
