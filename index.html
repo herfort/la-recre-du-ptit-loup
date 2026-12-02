@@ -712,7 +712,20 @@ async function afficherPlaces(){
   for(const c of cases){
 
     const date = c.value;
+    // Ne pas réactiver une séance fermée manuellement
+    if(c.dataset.fermee === "oui"){
 
+      c.disabled = true;
+
+      const zoneFermee =
+      document.getElementById(`places-${date}`);
+
+      if(zoneFermee){
+        zoneFermee.innerHTML = "❌ Séance complète";
+      }
+
+      continue;
+    }
     // Compte uniquement les places réellement occupées.
     // Les demandes "En attente" ne comptent pas.
 
