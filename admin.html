@@ -3428,6 +3428,71 @@ if(demande.type_participant === "assistante_maternelle"){
   "🔄 Séance réactivée : " + date;
 
 } 
+  // ==========================================
+// FERMER LES INSCRIPTIONS MANUELLEMENT
+// ==========================================
+
+async function fermerInscriptionsSelectionnee(){
+
+  const date = document.getElementById("dateSelect").value;
+
+  if(!date){
+    alert("Veuillez sélectionner une date.");
+    return;
+  }
+
+  if(!confirm("Fermer les inscriptions pour la séance du " + date + " ?")){
+    return;
+  }
+
+  const { error } = await client
+    .from("dates_fermees")
+    .upsert([{ date }]);
+
+  if(error){
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  document.getElementById("messageFermeture").innerHTML =
+    "🔒 Inscriptions fermées pour le " + date;
+
+  await chargerDates();
+}
+
+
+// ==========================================
+// ROUVRIR LES INSCRIPTIONS
+// ==========================================
+
+async function rouvrirInscriptionsSelectionnee(){
+
+  const date = document.getElementById("dateSelect").value;
+
+  if(!date){
+    alert("Veuillez sélectionner une date.");
+    return;
+  }
+
+  if(!confirm("Rouvrir les inscriptions pour la séance du " + date + " ?")){
+    return;
+  }
+
+  const { error } = await client
+    .from("dates_fermees")
+    .delete()
+    .eq("date", date);
+
+  if(error){
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  document.getElementById("messageFermeture").innerHTML =
+    "🔓 Inscriptions rouvertes pour le " + date;
+
+  await chargerDates();
+}
 async function chargerBilanAnnuel(){
 
   const { data: inscriptions } =
